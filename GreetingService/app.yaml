@@ -1,0 +1,37 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: GreetingService
+  labels:
+    app: GreetingService
+spec:
+  type: ClusterIP
+  selector:
+    app: GreetingService
+  ports:
+    - name: tcp
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: GreetingService
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: GreetingService
+  template:
+    metadata:
+      labels:
+        app: GreetingService
+        version: v1
+    spec:
+      containers:
+      - name: GreetingService
+        image: GreetingService
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
